@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Adatbekérés LocalStorage-val</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <h1>Adatbekérés</h1>
+  <form id="adatForm">
+    <input type="text" id="nev" placeholder="Név" required>
+    <input type="text" id="telepules" placeholder="Település" required>
+    <input type="text" id="irsz" placeholder="Irányítószám" required>
+    <input type="text" id="kozterulet" placeholder="Közterület" required>
+    <input type="text" id="hazszam" placeholder="Házszám" required>
+    <button type="submit">Mentés</button>
+  </form>
+
+  <div class="adatok" id="megjelenites"></div>
+
+  <button onclick="torles()" style="margin-top:15px; background:#dc3545;">Adatok törlése</button>
+
+  <script>
+    const form = document.getElementById("adatForm");
+    const megjelenites = document.getElementById("megjelenites");
+
+    function frissitMegjelenites() {
+      const adatok = JSON.parse(localStorage.getItem("adatok"));
+      if (!adatok) {
+        megjelenites.innerHTML = `
+          <p>Név: -</p>
+          <p>Település: -</p>
+          <p>Irányítószám: -</p>
+          <p>Közterület: -</p>
+          <p>Házszám: -</p>
+        `;
+      } else {
+        megjelenites.innerHTML = `
+          <p><strong>Név:</strong> ${adatok.nev}</p>
+          <p><strong>Település:</strong> ${adatok.telepules}</p>
+          <p><strong>Irányítószám:</strong> ${adatok.irsz}</p>
+          <p><strong>Közterület:</strong> ${adatok.kozterulet}</p>
+          <p><strong>Házszám:</strong> ${adatok.hazszam}</p>
+        `;
+      }
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const adatok = {
+        nev: document.getElementById("nev").value,
+        telepules: document.getElementById("telepules").value,
+        irsz: document.getElementById("irsz").value,
+        kozterulet: document.getElementById("kozterulet").value,
+        hazszam: document.getElementById("hazszam").value
+      };
+      localStorage.setItem("adatok", JSON.stringify(adatok));
+      frissitMegjelenites();
+      form.reset();
+    });
+
+    function torles() {
+      localStorage.removeItem("adatok");
+      frissitMegjelenites();
+    }
+
+    frissitMegjelenites();
+  </script>
+</body>
+</html>
